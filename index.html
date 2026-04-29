@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Айшаның Қыз Ұзату Тойын Шақыру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background: #fff; color: #1a1a1a; font-family: 'Cormorant Garamond', serif; text-align: center; overflow-x: hidden; }
+        .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Айналатын ою */
+        .pattern-rotate {
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+            animation: rotate_oyu 15s linear infinite;
+        }
+        @keyframes rotate_oyu {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 { font-size: 2.5rem; color: #b8860b; letter-spacing: 3px; margin: 10px 0; }
+        .date-box { border-top: 1px solid #b8860b; border-bottom: 1px solid #b8860b; padding: 15px; margin: 25px 0; font-size: 1.6rem; font-weight: 600; }
+        
+        /* Таймер стилі */
+        .timer-container { display: flex; justify-content: center; gap: 15px; margin: 30px 0; font-family: 'Montserrat', sans-serif; }
+        .timer-item { background: #f9f4e8; padding: 10px; min-width: 60px; border-radius: 5px; }
+        .timer-num { display: block; font-size: 1.5rem; font-weight: 600; color: #b8860b; }
+        .timer-label { font-size: 0.7rem; text-transform: uppercase; }
+
+        .map-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #0059ff; /* 2GIS түсіне жақын */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,89,255,0.3);
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+<body>
+
+    <iframe src="https://www.youtube.com/embed/n_UqjWJv54o?autoplay=1&loop=1&playlist=n_UqjWJv54o" allow="autoplay" style="display:none"></iframe>
+
+    <div class="container">
+        <div class="pattern-rotate">
+            <svg viewBox="0 0 100 100" fill="#b8860b">
+                <path d="M50 0C55 15 45 25 35 25C25 25 15 15 15 10C15 25 25 35 35 35C45 35 55 45 50 60C45 45 35 35 25 35C15 35 5 25 5 10C5 15 15 25 25 25C35 25 45 15 50 0Z" transform="translate(25 0)"/>
+                <path d="M50 0C55 15 45 25 35 25C25 25 15 15 15 10C15 25 25 35 35 35C45 35 55 45 50 60C45 45 35 35 25 35C15 35 5 25 5 10C5 15 15 25 25 25C35 25 45 15 50 0Z" transform="rotate(90 50 50) translate(25 0)"/>
+                <path d="M50 0C55 15 45 25 35 25C25 25 15 15 15 10C15 25 25 35 35 35C45 35 55 45 50 60C45 45 35 35 25 35C15 35 5 25 5 10C5 15 15 25 25 25C35 25 45 15 50 0Z" transform="rotate(180 50 50) translate(25 0)"/>
+                <path d="M50 0C55 15 45 25 35 25C25 25 15 15 15 10C15 25 25 35 35 35C45 35 55 45 50 60C45 45 35 35 25 35C15 35 5 25 5 10C5 15 15 25 25 25C35 25 45 15 50 0Z" transform="rotate(270 50 50) translate(25 0)"/>
+            </svg>
+        </div>
+
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: #b8860b;">Шақыру</p>
+        <h1>Айшаның Қыз Ұзатуы</h1>
+        
+        <p style="font-size: 1.3rem; font-style: italic; margin: 30px 0;">
+            Қадірлі ағайын-туыс, достар! <br>
+            Аяулы қызымыздың ұзату тойының куәсі болуға шақырамыз.
+        </p>
+
+        <div class="date-box">18 Шілде 2026</div>
+
+        <p><strong>Мекен-жайы:</strong><br>
+        Семей қаласы, Мұхтар Әуезов 63<br>
+        «Жеті қазына» мейрамханасы</p>
+
+        <a href="https://2gis.kz/semey/search/Мұхтар Әуезов 63" target="_blank" class="map-btn">2ГИС ПЕН АШУ</a>
+
+        <h3 style="margin-top: 50px; font-weight: 400;">Тойға дейін қалды:</h3>
+        <div class="timer-container" id="timer">
+            <div class="timer-item"><span class="timer-num" id="days">0</span><span class="timer-label">Күн</span></div>
+            <div class="timer-item"><span class="timer-num" id="hours">0</span><span class="timer-label">Сағат</span></div>
+            <div class="timer-item"><span class="timer-num" id="mins">0</span><span class="timer-label">Мин</span></div>
+            <div class="timer-item"><span class="timer-num" id="secs">0</span><span class="timer-label">Сек</span></div>
+        </div>
+
+        <div class="footer" style="margin-top: 60px;">
+            <p>Құрметпен:<br><strong>Ернұр — Күмісжан</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Таймер логикасы
+        const weddingDate = new Date("July 18, 2026 17:00:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
